@@ -5,8 +5,7 @@ dbo.TableExists( 'name' )
 
 # Arguments
 `name`  
-**sysname**, required
-
+**sysname**, required  
 The name of a table, optionally qualified with a schema name.
 When a schema name is specified, only tables in that schema are searched.
 
