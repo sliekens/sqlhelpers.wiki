@@ -1,18 +1,18 @@
 # Syntax
 ```sql
-dbo.TableExists( name )
+dbo.TableExists( 'name' )
 ```
 
 # Arguments
 `name`  
-**sysname**, required  
-The name and optional schema name of a table.  
-When no schema name is specified, the default schema is used.
- 
+**sysname**, required
+The name of a table, optionally qualified with a schema name.
+When a schema name is specified, only tables in that schema are searched.
+
 # Return Types
 
 **bit**, not null  
-A value indicating whether a table with the specified name exists.
+A value indicating whether a table with the specified name and optional schema exists, or `NULL` if the format of `name` is invalid.
  
 # Usage Examples
 ```sql
