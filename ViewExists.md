@@ -1,18 +1,17 @@
 # Syntax
 ```sql
-dbo.ViewExists( name )
+dbo.ViewExists( 'name' )
 ```
 
 # Arguments
 `name`  
 **sysname**, required  
-The name and optional schema name of a view.  
-When no schema name is specified, the default schema is used.
+The name of a view, optionally qualified with a schema name. When a schema name is specified, only views in that schema are searched.
  
 # Return Types
 
 **bit**, not null  
-A value indicating whether a view with the specified name exists.
+A value indicating whether a view with the specified name and optional schema exists, or `NULL` if the format of `name` is invalid.
  
 # Usage Examples
 Note that you can't use `CREATE VIEW` or `ALTER VIEW` inside a conditional block. You can use `sp_executesql` as a workaround. The following example uses `sp_executesql` to ensure that a placeholder view with the specified name exists. You can then use `ALTER VIEW` on the placeholder view in a new batch.
